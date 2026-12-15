@@ -151,8 +151,7 @@ Raw Data (CSV)
 #### Known limitations
 - **Flight prices look synthetic.** In the dataset, each (flightType, route, agency) combination has only 2 to 3 distinct prices, so price is almost a lookup table. R² near 1.0 reflects this structure, not real-world predictive power. A simple group-average baseline would score similarly.
 - **The gender classifier is at chance level** (accuracy about 0.43 to 0.49 on two balanced classes). It is kept only to demonstrate the pipeline and should not be used for decisions.
-- **The hotel recommender covers only 9 hotels** and has no accuracy metric.
-- The API requires the caller to provide `time` and `distance`; these should be looked up from the route.
+- **The hotel recommender covers only 9 hotels.** Users who have booked nearly all of them receive a default list (score 0.0); personalised collaborative scores appear for users with fewer bookings (verified: user 1). There is no offline accuracy metric.
 
 **Features used:** age, company, flight history aggregates, hotel booking aggregates
 
