@@ -24,9 +24,6 @@ data/processed/
 .env
 *.env
 
-# Docker
-.dockerignore
-
 # IDE
 .vscode/
 .idea/
