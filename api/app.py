@@ -149,12 +149,6 @@ def predict_flight_price():
 
         # Derived features
         speed_kmph   = distance / time if time > 0 else 0
-        # price_per_km is a placeholder: it was a feature used during training
-        # (derived from the actual price), but at inference time the price is
-        # exactly what we're trying to predict, so a neutral constant (1.0) is
-        # substituted. The model still relies primarily on distance, time,
-        # class, and agency for its prediction.
-        price_per_km = 1.0
         month        = int(data.get("month",      1))
         dayofweek    = int(data.get("dayofweek",  0))
         is_weekend   = int(data.get("is_weekend", 0))
@@ -170,14 +164,14 @@ def predict_flight_price():
             "from_enc", "to_enc", "flightType_enc", "agency_enc",
             "distance_bucket_enc", "time", "distance",
             "month", "dayofweek", "is_weekend",
-            "speed_kmph", "price_per_km"
+            "speed_kmph"
         ]
 
         X = pd.DataFrame([[
             from_enc, to_enc, flight_enc, agency_enc,
             db_enc, time, distance,
             month, dayofweek, is_weekend,
-            speed_kmph, price_per_km
+            speed_kmph
         ]], columns=feature_names)
 
         X_scaled = pd.DataFrame(
