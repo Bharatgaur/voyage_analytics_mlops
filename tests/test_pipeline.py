@@ -206,7 +206,7 @@ class TestFullPipeline:
         # Use a larger synthetic dataset to avoid split edge cases
         big_flights = pd.concat([sample_flights] * 20, ignore_index=True)
         X_tr, X_te, y_tr, y_te, enc, sc = prepare_flight_regression_data(big_flights)
-        assert X_tr.shape[1] == 12     # 12 feature columns
+        assert X_tr.shape[1] == 11     # 11 feature columns
         assert len(X_tr) + len(X_te) == len(y_tr) + len(y_te)
 
     def test_no_nan_in_features(self, sample_flights):

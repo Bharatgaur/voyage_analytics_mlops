@@ -1,0 +1,14 @@
+.git
+.gitignore
+.github
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+mlruns/
+notebooks/
+data/
+tests/
+.env
+.venv/
+venv/

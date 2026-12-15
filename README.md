@@ -134,9 +134,9 @@ Raw Data (CSV)
 
 | Model | RMSE | MAE | R² |
 |---|---|---|---|
-| Linear Regression | ~110 | ~85 | ~0.91 |
-| Random Forest ⭐ | ~45 | ~32 | ~0.98 |
-| XGBoost | ~48 | ~35 | ~0.98 |
+| Linear Regression | 258.03 | 214.96 | 0.4947 |
+| Random Forest ⭐ | 0.0146 | 0.0003 | 1.0000 |
+| XGBoost | 5.65 | 3.90 | 0.9998 |
 
 **Features used:** origin, destination, flight class, agency, distance, duration, month, day of week, weekend flag, speed, distance bucket
 
@@ -144,8 +144,14 @@ Raw Data (CSV)
 
 | Model | Accuracy | Precision | Recall | F1 |
 |---|---|---|---|---|
-| Logistic Regression | ~0.72 | ~0.72 | ~0.72 | ~0.72 |
-| Random Forest ⭐ | ~0.79 | ~0.79 | ~0.79 | ~0.79 |
+| Logistic Regression | 0.4278 | 0.4270 | 0.4278 | 0.4263 |
+| Random Forest ⭐ | 0.4944 | 0.4944 | 0.4944 | 0.4944 |
+> Metrics re-measured on 15 Dec 2026 after removing a target-leakage feature (`price_per_km`) from training and from the API.
+
+#### Known limitations
+- **Flight prices look synthetic.** In the dataset, each (flightType, route, agency) combination has only 2 to 3 distinct prices, so price is almost a lookup table. R² near 1.0 reflects this structure, not real-world predictive power. A simple group-average baseline would score similarly.
+- **The gender classifier is at chance level** (accuracy about 0.43 to 0.49 on two balanced classes). It is kept only to demonstrate the pipeline and should not be used for decisions.
+- **The hotel recommender covers only 9 hotels.** Users who have booked nearly all of them receive a default list (score 0.0); personalised collaborative scores appear for users with fewer bookings (verified: user 1). There is no offline accuracy metric.
 
 **Features used:** age, company, flight history aggregates, hotel booking aggregates
 

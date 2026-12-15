@@ -286,7 +286,7 @@ def prepare_flight_regression_data(
         "from_enc", "to_enc", "flightType_enc", "agency_enc",
         "distance_bucket_enc", "time", "distance",
         "month", "dayofweek", "is_weekend",
-        "speed_kmph", "price_per_km"
+        "speed_kmph"
     ]
 
     # Drop rows with NaN in any feature (from date parsing failures etc.)
